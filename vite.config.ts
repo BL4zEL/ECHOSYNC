@@ -12,6 +12,21 @@ export default defineConfig(({command}) => {
 
   return {
     base,
+    build: {
+      rollupOptions: {
+        output: {
+          // GitHub Pages can briefly serve a cached index.html after a deployment.
+          // Keep the HTML entry assets stable so that cached markup cannot request
+          // a removed, hash-named application bundle.
+          entryFileNames: 'assets/[name].js',
+          chunkFileNames: 'assets/[name]-[hash].js',
+          assetFileNames: (assetInfo) =>
+            assetInfo.name?.endsWith('.css')
+              ? 'assets/[name][extname]'
+              : 'assets/[name]-[hash][extname]',
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),
