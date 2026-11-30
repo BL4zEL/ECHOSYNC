@@ -8,10 +8,7 @@ import {defineConfig} from 'vite';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({command}) => {
-  const base =
-    command === 'build'
-      ? process.env.VITE_BASE_PATH || '/ECOSYNC/'
-      : '/';
+  const base = command === 'build' ? '/ECHOSYNC/' : '/';
 
   return {
     base,
